@@ -14,7 +14,7 @@ export const runtime = 'nodejs';
 
 const getAuthConfig = (ctx: Context): AuthConfig => {
   return {
-    secret: ctx.env.AUTH_SECRET,
+    secret: ctx.env?.AUTH_SECRET || process.env.AUTH_SECRET!,
     ...authConfig,
   };
 };
